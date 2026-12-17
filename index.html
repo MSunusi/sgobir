@@ -3,215 +3,551 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Sunusi Ibrahim Muhammad — AI & Computer Vision Researcher" />
+  <title>Sunusi Ibrahim Muhammad | Computer Vision &amp; Multimodal ML Researcher</title>
+  <meta name="description" content="Sunusi Ibrahim Muhammad — computer vision and machine learning researcher working on vision-language models, multimodal representation learning and spatial-temporal video understanding. Google DeepMind Scholar, M.Sc. AI for Science at AIMS South Africa." />
   <meta name="author" content="Sunusi Ibrahim Muhammad" />
-  <title>Sunusi Ibrahim Muhammad | AI & Computer Vision Researcher</title>
+  <meta property="og:title" content="Sunusi Ibrahim Muhammad — Computer Vision &amp; Multimodal ML Researcher" />
+  <meta property="og:description" content="Vision-language models, multimodal representation learning and spatial-temporal video understanding." />
+  <meta property="og:image" content="https://msunusi.github.io/sgobir/assets/img/profile-square.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/profile-square.jpg" />
 
-  <!-- Font & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://kit.fontawesome.com/3d5e2a77ef.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Styling -->
   <style>
     :root {
-      --bg-color: #0b132b;
-      --text-color: #e0e0e0;
-      --accent-color: #3a86ff;
-      --secondary-color: #1c2541;
+      --ink: #0f1b2d;
+      --text: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #ffffff;
+      --bg-soft: #f6f8fb;
+      --accent: #1d4ed8;
+      --accent-soft: #e8eefc;
+      --gold: #b7791f;
+      --radius: 12px;
+      --maxw: 1040px;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-color);
-      background-color: var(--bg-color);
-      line-height: 1.6;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
-    header {
-      text-align: center;
-      padding: 80px 20px 40px;
-      background-color: var(--secondary-color);
-      border-bottom: 3px solid var(--accent-color);
+    /* ---------- Navigation ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--line);
     }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); text-decoration: none; }
+    .menu-btn { display: none; background: none; border: 0; font-size: 1.3rem; color: var(--ink); cursor: pointer; }
 
-    header img {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: 4px solid var(--accent-color);
-      margin-bottom: 25px;
+    /* ---------- Hero ---------- */
+    .hero { padding: 72px 0 56px; background: linear-gradient(180deg, var(--bg-soft) 0%, #fff 100%); border-bottom: 1px solid var(--line); }
+    .hero .hero-top { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
+    .portrait {
+      width: 260px; height: 325px; object-fit: cover; object-position: center top;
+      border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(15,27,45,.45);
     }
-
-    header h1 {
-      margin: 10px 0;
-      font-size: 2.2em;
-      font-weight: 700;
-      color: white;
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+    h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 2.6rem; line-height: 1.15; color: var(--ink); margin: 0 0 10px; }
+    .role { font-size: 1.12rem; color: var(--ink); font-weight: 500; margin: 0 0 16px; }
+    .lead { margin: 0 0 22px; max-width: 640px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .92rem; color: var(--muted); margin-bottom: 24px; }
+    .meta i { color: var(--accent); margin-right: 6px; width: 14px; text-align: center; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 8px; font-size: .9rem; font-weight: 600;
+      border: 1px solid var(--line); color: var(--ink); background: #fff;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
     }
+    .btn:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 4px 14px -6px rgba(29,78,216,.35); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    header h2 {
-      font-size: 1.1em;
-      font-weight: 400;
-      color: var(--accent-color);
-      margin-bottom: 15px;
+    /* ---------- Highlights ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+    .stat b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; color: var(--ink); line-height: 1.2; }
+    .stat span { font-size: .85rem; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    section:nth-of-type(even) { background: var(--bg-soft); }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+    h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.75rem; color: var(--ink); margin: 0; }
+    .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-6px); }
+    h3 { font-size: 1.05rem; color: var(--ink); margin: 0; font-weight: 600; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { background: var(--accent-soft); color: var(--accent); font-size: .88rem; font-weight: 500; padding: 6px 14px; border-radius: 999px; }
+
+    /* Timeline-style entries (Education / Experience) */
+    .entry { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .sec-head + .entry { border-top: 0; padding-top: 0; }
+    .when { font-size: .88rem; font-weight: 600; color: var(--muted); padding-top: 2px; }
+    .org { color: var(--accent); font-weight: 500; margin: 2px 0 8px; }
+    .entry ul { margin: 8px 0 0; padding-left: 18px; }
+    .entry li { margin-bottom: 6px; }
+    .note { font-size: .93rem; margin: 4px 0 0; }
+    .badge { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #fdf3e1; color: var(--gold); margin-left: 6px; vertical-align: 2px; }
+
+    /* Publications */
+    .pubs { list-style: none; counter-reset: pub; margin: 0; padding: 0; }
+    .pubs li { counter-increment: pub; position: relative; padding: 18px 0 18px 48px; border-top: 1px solid var(--line); }
+    .pubs li:first-child { border-top: 0; padding-top: 0; }
+    .pubs li::before {
+      content: counter(pub); position: absolute; left: 0; top: 18px;
+      width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; font-size: .85rem; display: grid; place-items: center;
     }
-
-    header .social-icons a {
-      color: var(--text-color);
-      font-size: 1.4em;
-      margin: 0 10px;
-      transition: color 0.3s ease;
+    .pubs li:first-child::before { top: 0; }
+    .pubs.review li::before { content: "\2709"; background: #fdf3e1; color: var(--gold); }
+    .pub-title { color: var(--ink); font-weight: 600; display: block; margin-bottom: 4px; }
+    .pub-auth { font-size: .93rem; }
+    .pub-auth .me { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: #93c5fd; text-underline-offset: 3px; }
+    .pub-venue { font-size: .9rem; font-style: italic; color: var(--muted); }
+    .links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 6px;
+      border: 1px solid var(--line); color: var(--ink); background: #fff;
     }
+    .tag:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .subhead { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; margin: 36px 0 14px; }
 
-    header .social-icons a:hover {
-      color: var(--accent-color);
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s, border-color .2s;
     }
+    .card:hover { box-shadow: 0 14px 32px -20px rgba(15,27,45,.4); transform: translateY(-2px); border-color: #cbd5e1; }
+    .card .kicker { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .card p { font-size: .93rem; margin: 8px 0 14px; flex: 1; }
+    .card .links { margin-top: 0; }
 
-    section {
-      padding: 60px 20px;
-      max-width: 900px;
-      margin: auto;
+    /* Awards */
+    .awards { list-style: none; margin: 0; padding: 0; }
+    .awards li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .awards li:first-child { border-top: 0; padding-top: 0; }
+    .awards i { color: var(--gold); font-size: 1.05rem; text-align: center; }
+    .awards .yr { font-size: .85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .awards b { color: var(--ink); font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skills .card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .skills .card h3 i { color: var(--accent); }
+    .skills .chips { gap: 8px; }
+    .skills .chip { font-size: .8rem; padding: 4px 11px; background: var(--bg-soft); color: var(--text); border: 1px solid var(--line); }
+    .certs { margin: 0; padding-left: 18px; font-size: .92rem; }
+    .certs li { margin-bottom: 6px; }
+
+    /* Contact / footer */
+    .contact { text-align: center; }
+    .contact p { max-width: 560px; margin: 0 auto 22px; }
+    .contact .btns { justify-content: center; }
+    footer { padding: 28px 0; text-align: center; font-size: .85rem; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .skills { grid-template-columns: 1fr; }
     }
-
-    h3 {
-      color: var(--accent-color);
-      font-size: 1.4em;
-      border-bottom: 2px solid var(--accent-color);
-      display: inline-block;
-      margin-bottom: 20px;
-      padding-bottom: 5px;
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 14px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 10px 0; }
+      .hero { padding: 44px 0 40px; }
+      .hero .hero-top { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+      .portrait { width: 200px; height: 250px; margin: 0 auto; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .meta, .btns { justify-content: center; }
+      h1 { font-size: 2.05rem; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+      .grid { grid-template-columns: 1fr; }
+      .awards li { grid-template-columns: 28px 1fr; }
+      .awards .yr { grid-column: 2; }
+      section { padding: 48px 0; }
     }
-
-    ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    li {
-      margin-bottom: 10px;
-    }
-
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 10px;
-      font-size: 0.9em;
-      color: #aaa;
-      background-color: var(--secondary-color);
-      border-top: 2px solid var(--accent-color);
+    @media print {
+      nav, .btns, .menu-btn { display: none !important; }
+      section { padding: 20px 0; background: #fff !important; }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <img src="assets/img/profile (2).JPG" alt="Profile Photo" />
-    <h1>Sunusi Ibrahim Muhammad</h1>
-    <h2>AI & Computer Vision Researcher | CTO at EjazTech.AI</h2>
-    <p>Kano, Nigeria · <a href="mailto:sunusimuhammada@gmail.com">sunusimuhammada@gmail.com</a> · <a href="tel:+2348168363675">+234 816 836 3675</a></p>
-    <div class="social-icons">
-      <a href="https://linkedin.com/in/sunusi-ibrahim-muhammad-19a654236"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/MSunusi"><i class="fab fa-github"></i></a>
-      <a href="https://msunusi.github.io/sgobir/"><i class="fas fa-globe"></i></a>
+  <!-- ================= NAV ================= -->
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">Sunusi I. Muhammad</a>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('nl').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links" id="nl">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="wrap hero-top">
+      <img class="portrait" src="assets/img/profile.jpg" alt="Portrait of Sunusi Ibrahim Muhammad" />
+      <div>
+        <p class="eyebrow">Computer Vision · Multimodal Learning · Video Understanding</p>
+        <h1>Sunusi Ibrahim Muhammad</h1>
+        <p class="role">Google DeepMind Scholar · M.Sc. AI for Science, AIMS South Africa</p>
+        <p class="lead">
+          I am a computer vision and machine learning researcher working on multimodal representation learning,
+          vision-language models (VLMs) and spatial-temporal video understanding. I co-founded
+          <strong>CareSign AI</strong>, where I lead research on continuous sign-language video understanding, and
+          <strong>EJAZTECH.AI</strong>, which builds localized computer vision datasets and applied AI systems for African contexts.
+        </p>
+        <div class="meta">
+          <span><i class="fa-solid fa-location-dot"></i>AIMS South Africa · Stellenbosch University</span>
+          <span><i class="fa-solid fa-envelope"></i><a href="mailto:sunusimuhammada@gmail.com">sunusimuhammada@gmail.com</a></span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="assets/Sunusi_Ibrahim_Muhammad_CV.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>Download CV</a>
+          <a class="btn" href="https://github.com/MSunusi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/sunusi-ibrahim-muhammad-19a654236" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+          <a class="btn" href="mailto:sunusimuhammada@gmail.com"><i class="fa-solid fa-paper-plane"></i>Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>6</b><span>Published papers &amp; proceedings</span></div>
+        <div class="stat"><b>~10k</b><span>Sign-language videos curated (20 h)</span></div>
+        <div class="stat"><b>4+</b><span>Open-source CV datasets released</span></div>
+        <div class="stat"><b>3,000+</b><span>Students &amp; engineers mentored</span></div>
+      </div>
     </div>
   </header>
 
-  <section id="about">
-    <h3>About Me</h3>
-    <p>
-      I am an AI and Computer Vision researcher passionate about developing ethical, data-driven solutions for global and local challenges. 
-      My research focuses on deep learning systems for visual understanding covering object detection, segmentation, and classification tasks across diverse real-world domains.
-      I am committed to open-source collaboration, reproducible research, and cross-disciplinary innovation that bridges technology with societal impact.
-    </p>
-  </section>
+  <main>
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="wrap">
+        <div class="sec-head"><h2>Research Interests</h2></div>
+        <p style="max-width:760px;margin-top:0">
+          My research asks how visual and multimodal models can learn robust, transferable representations from
+          limited and diverse data, with a focus on video, sign language and low-resource settings where today's
+          foundation models still fall short.
+        </p>
+        <div class="chips" style="margin-top:18px">
+          <span class="chip">Computer Vision</span>
+          <span class="chip">Spatial-Temporal Video Understanding</span>
+          <span class="chip">Multimodal Representation Learning</span>
+          <span class="chip">Vision-Language Models</span>
+          <span class="chip">Robust &amp; Trustworthy AI</span>
+          <span class="chip">Low-Resource Visual Learning</span>
+          <span class="chip">Deep Learning</span>
+        </div>
+      </div>
+    </section>
 
-  <section id="interests">
-    <h3>Research Interests</h3>
-    <ul>
-      <li>Computer Vision & Deep Learning</li>
-      <li>Self-Supervised and Representation Learning</li>
-      <li>Trustworthy and Interpretable AI</li>
-      <li>AI for Science and Engineering</li>
-      <li>Ethical and Responsible AI Deployment</li>
-    </ul>
-  </section>
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <div class="wrap">
+        <div class="sec-head"><h2>Education</h2></div>
 
-  <section id="experience">
-    <h3>Experience</h3>
-    <ul>
-      <li>
-        <strong>Cofounder & CTO – EjazTech.AI (Aug 2024 – Present)</strong><br />
-        Leading research and development of vision-based AI systems in agriculture, inspection, and public infrastructure. 
-        Built datasets from underrepresented African environments and mentored young AI developers.
-      </li>
-      <li>
-        <strong>Machine Learning Intern – Nigerian National Petroleum Company Limited (May 2024 – May 2025)</strong><br />
-        Developed ML and CV models for oil production forecasting and pipeline leak detection to enhance safety and efficiency.
-      </li>
-    </ul>
-  </section>
+        <div class="entry">
+          <div class="when">Sep 2026 – Present</div>
+          <div>
+            <h3>M.Sc. in AI for Science <span class="badge">Google DeepMind Scholar</span></h3>
+            <p class="org">African Institute for Mathematical Sciences (AIMS), South Africa · Registered at Stellenbosch University</p>
+            <p class="note">Fully funded Google DeepMind scholarship.</p>
+            <p class="note"><strong>Focus:</strong> foundational AI/ML architectures, multimodal representations, scientific computing.</p>
+          </div>
+        </div>
 
-  <section id="projects">
-    <h3>Selected Projects</h3>
-    <ul>
-      <li><strong>Pipeline Leak Detection Using YOLOv11:</strong> Built an AI-powered system using Ultralytics YOLOv11 for real-time pipeline leak detection. <a href="https://github.com/MSunusi/pipeline-leak-detection">[GitHub]</a></li>
-      <li><strong>Deep Learning-Based Classification of Sedimentary Structures:</strong> Applied YOLOv11 to identify and classify sedimentary structures in drill core images. <a href="https://github.com/MSunusi/-Deep-Learning-Based-Classification-of-Sedimentary-Structures">[GitHub]</a></li>
-      <li><strong>Sesame Plant Segmentation Dataset:</strong> Created and open-sourced a YOLO-formatted dataset for agricultural computer vision tasks. <a href="https://www.kaggle.com/datasets/ismailismailtijjani/sesame-plant-detection-dataset">[Kaggle]</a></li>
-      <li><strong>NAIRA Currency Dataset:</strong> Built a curated dataset of Nigerian Naira notes for classification research. <a href="https://www.kaggle.com/datasets/ismailismailtijjani/naira-nigerian-currency-dataset">[Kaggle]</a></li>
-      <li><strong>End-to-End Computer Vision MLOps Pipeline:</strong> Built a production-ready object detection pipeline applying MLOps principles from data validation and model training to experiment tracking, orchestration, and deployment. <a href="https://github.com/MSunusi/end-to-end-computer-vision-mlops">[GitHub]</a></li>
-    </ul>
-  </section>
+        <div class="entry">
+          <div class="when">2019 – 2026</div>
+          <div>
+            <h3>B.Eng. in Petroleum Engineering <span class="badge">First Class Honours</span></h3>
+            <p class="org">Bayero University Kano, Nigeria</p>
+            <p class="note">CGPA 4.54 / 5.00 · Top 1% of graduating class.</p>
+            <p class="note"><strong>Quantitative foundations:</strong> applied mathematics, numerical optimization, dynamic systems modelling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section id="publications">
-    <h3>Publications</h3>
-    <ul>
-      <li><strong>Muhammad, S. I.</strong>, Makwashi, N., Tijjani, I., & Abdul Salam, A. (2025). Data-Driven Approach in Reservoir Production Forecast: Comparison of Machine Learning and Deep Learning. <i>Society of Petroleum Engineers (SPE NAIC 2025)</i>. <a href="https://onepetro.org/SPENAIC/proceedings/25NAIC/25NAIC/D021S007R005/787380">[Link]</a></li>
-      <li>Tijjani, I. I., <strong>Muhammad, S. I.</strong>, & Mustapha, A. A. (2025). NLPDRS: A YOLOv8 and PaddleOCR-Based End-to-End Framework for Nigerian License Plate Detection and Recognition System. <i>IJSRCSE</i>. <a href="https://ijsrcse.isroset.org/index.php/j/article/view/748">[Link]</a></li>
-      <li><strong>Muhammad, S. I.</strong>, Tijjani, I. I., Jumare, S. Y., & Jibrin, F. I. (2025). Sesame Plant Segmentation Dataset: A YOLO-Formatted Annotated Dataset for Agricultural Computer Vision. <i>International Conference on Computing and Advances in Information Technology (ICCAIT 2025)</i>. <a href="https://arxiv.org/abs/2601.07970">[arXiv Preprint]</a></li>
-    </ul>
-  </section>
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-head"><h2>Experience</h2></div>
 
-  <section id="education">
-    <h3>Education</h3>
-    <ul>
-      <li><strong>B.Sc. Petroleum Engineering – Bayero University Kano</strong> (2019 – 2026)<br />GPA: 4.58/5.0 (Top 1%)<br /><em>Relevant Coursework:</em> Machine Learning, Deep Learning, Computer Vision, Reservoir Simulation, Data Science for Engineering</li>
-    </ul>
-  </section>
+        <div class="entry">
+          <div class="when">Oct 2025 – Present</div>
+          <div>
+            <h3>Co-founder &amp; Head of AI Research</h3>
+            <p class="org">CareSign AI</p>
+            <ul>
+              <li>Co-founded a healthcare accessibility initiative building multimodal tools for communication between deaf patients and clinicians.</li>
+              <li>Lead curation of a Nigerian Sign Language dataset of ~10,000 continuous-signing videos (~20 hours, 100 GB) from diverse signers.</li>
+              <li>Direct research on signer-invariant visual representations, spatial-temporal gesture modelling, and the limits of vision-language foundation models for low-resource sign-language understanding.</li>
+            </ul>
+          </div>
+        </div>
 
-  <section id="skills">
-    <h3>Skills</h3>
-    <ul>
-      <li><strong>Technical:</strong> PyTorch, TensorFlow, Keras, OpenCV, Scikit-learn, MLflow, Pandas, NumPy, Matplotlib, Seaborn, Docker, GitHub Actions</li>
-      <li><strong>Research:</strong> Dataset creation, reproducible experiments, research writing, interpretability, ethical AI</li>
-      <li><strong>Other:</strong> Mentorship, open-source contribution, science communication, technical leadership</li>
-    </ul>
-  </section>
+        <div class="entry">
+          <div class="when">Aug 2023 – Present</div>
+          <div>
+            <h3>Co-founder &amp; Chief Technology Officer</h3>
+            <p class="org">EJAZTECH.AI</p>
+            <ul>
+              <li>Lead development of computer vision systems for agriculture, transportation and public-infrastructure applications.</li>
+              <li>Curated, verified and open-sourced 4+ localized computer vision datasets for visual learning research in African contexts.</li>
+              <li>Mentored 3,000+ students and early-career engineers through hands-on deep-learning workshops and open-source contributions.</li>
+            </ul>
+          </div>
+        </div>
 
-  <section id="awards">
-    <h3>Awards & Recognition</h3>
-    <ul>
-      <li>🏆 Best Poster Award – AI Bootcamp, Data Science Nigeria (2025)</li>
-      <li>🥈 Second Position – Young Engineers AI Challenge (2025)</li>
-      <li>🏅 Top 5 – Deep Learning Indaba Agricultural AI Challenge (2025)</li>
-      <li>🌍 AI Contribution Recognition – GOTECH 2025, Dubai</li>
-    </ul>
-  </section>
+        <div class="entry">
+          <div class="when">May 2024 – May 2025</div>
+          <div>
+            <h3>Machine Learning Intern</h3>
+            <p class="org">Nigerian National Petroleum Company Limited (NNPC)</p>
+            <ul>
+              <li>Developed and evaluated ML models for industrial monitoring, including computer vision pipelines for anomaly and surface-leak detection.</li>
+              <li>Applied machine-learning methods to operational data analysis in petroleum production environments.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section id="publications">
+      <div class="wrap">
+        <div class="sec-head"><h2>Publications</h2></div>
+
+        <ol class="pubs">
+          <li>
+            <span class="pub-title">Evaluating Vision-Language Models as a Zero-Shot Learning Alternative to You Only Look Once and Optical Character Recognition for Nigerian License Plate Recognition</span>
+            <div class="pub-auth">Tijjani, I. I., Mustapha, A. A., <span class="me">Muhammad, S. I.</span>, &amp; Bashir, M. A. (2025)</div>
+            <div class="pub-venue">International Conference on Computing and Advances in Information Technology (ICCAIT 2025)</div>
+            <div class="links"><a class="tag" href="https://arxiv.org/abs/2607.02025" target="_blank" rel="noopener">arXiv</a></div>
+          </li>
+          <li>
+            <span class="pub-title">Sesame Plant Segmentation Dataset: A YOLO-Formatted Annotated Dataset for Agricultural Computer Vision</span>
+            <div class="pub-auth"><span class="me">Muhammad, S. I.</span>, Tijjani, I. I., Jumare, S. Y., &amp; Jibrin, F. I. (2025)</div>
+            <div class="pub-venue">International Conference on Computing and Advances in Information Technology (ICCAIT 2025)</div>
+            <div class="links">
+              <a class="tag" href="https://arxiv.org/abs/2601.07970" target="_blank" rel="noopener">arXiv</a>
+              <a class="tag" href="https://www.kaggle.com/datasets/ismailismailtijjani/sesame-plant-detection-dataset" target="_blank" rel="noopener">Dataset</a>
+            </div>
+          </li>
+          <li>
+            <span class="pub-title">NLPDRS: A YOLOv8 and PaddleOCR-Based End-to-End Framework for Nigerian License Plate Detection and Recognition System</span>
+            <div class="pub-auth">Tijjani, I. I., <span class="me">Muhammad, S. I.</span>, &amp; Mustapha, A. A. (2025)</div>
+            <div class="pub-venue">International Journal of Scientific Research in Computer Science and Engineering, 13(5)</div>
+            <div class="links"><a class="tag" href="https://doi.org/10.26438/ijsrcse.v13i5.748" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+          <li>
+            <span class="pub-title">Real-time Pipeline Leak Detection using YOLO Model with Generative AI for Intelligent Response Automation</span>
+            <div class="pub-auth"><span class="me">Muhammad, S. I.</span>, Makwashi, N., Tijjani, I. I., Abdul Salam, A., &amp; Muhammad, A. A. (2026)</div>
+            <div class="pub-venue">Society of Petroleum Engineers Nigeria Annual International Conference (SPE NAICE 2026)</div>
+            <div class="links">
+              <a class="tag" href="https://doi.org/10.2118/234818-MS" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://github.com/MSunusi/pipeline-leak-detection" target="_blank" rel="noopener">Code</a>
+            </div>
+          </li>
+          <li>
+            <span class="pub-title">Deep Learning Based Classification of Sedimentary Structures in Drill Core Images Using YOLO11</span>
+            <div class="pub-auth"><span class="me">Muhammad, S. I.</span>, Kasim, S. A., Tijjani, I. I., Isah, I. R., &amp; Jacob, A. G. (2026)</div>
+            <div class="pub-venue">Society of Petroleum Engineers Nigeria Annual International Conference (SPE NAICE 2026)</div>
+            <div class="links">
+              <a class="tag" href="https://doi.org/10.2118/234819-MS" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://github.com/MSunusi/-Deep-Learning-Based-Classification-of-Sedimentary-Structures" target="_blank" rel="noopener">Code</a>
+            </div>
+          </li>
+          <li>
+            <span class="pub-title">Data-Driven Approach in Reservoir Production Forecast: Comparison of Machine Learning and Deep Learning</span>
+            <div class="pub-auth"><span class="me">Muhammad, S. I.</span>, Makwashi, N., Tijjani, I. I., &amp; Abdul Salam, A. (2025)</div>
+            <div class="pub-venue">Society of Petroleum Engineers Nigeria Annual International Conference (SPE NAICE 2025)</div>
+            <div class="links"><a class="tag" href="https://doi.org/10.2118/228783-MS" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+        </ol>
+
+        <p class="subhead">Under review</p>
+        <ol class="pubs review">
+          <li style="padding-top:0;padding-left:48px">
+            <span class="pub-title">A Comprehensive Survey of African Sign Languages: Datasets, Resources, Challenges, and the Way Forward</span>
+            <div class="pub-venue">Submitted to the AfricaNLP Workshop at EACL</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="sec-head"><h2>Selected Projects</h2></div>
+        <div class="grid">
+          <div class="card">
+            <div class="kicker">Research Lead</div>
+            <h3>CareSign AI: Continuous Sign-Language Video Understanding</h3>
+            <p>Visual and spatial-temporal representations for continuous Nigerian Sign Language recognition, with emphasis on signer variation, non-manual cues, and adapting vision-language models to low-resource video data.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Open Resource</div>
+            <h3>Open African Sign Languages Resources</h3>
+            <p>A community-driven index of African sign-language datasets, papers, tools and research groups across 19 countries, including a systematic mapping of 48 RGB image and video datasets from 16 countries.</p>
+            <div class="links"><a class="tag" href="https://github.com/MSunusi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">Co-author</div>
+            <h3>Zero-Shot Evaluation of VLMs Under Real-World Distribution Shifts</h3>
+            <p>Compared vision-language models with specialized detection pipelines on non-standard visual data under illumination and viewing-angle variation, analysing robustness and failure cases.</p>
+            <div class="links"><a class="tag" href="https://arxiv.org/abs/2607.02025" target="_blank" rel="noopener">Paper</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">Machine Learning</div>
+            <h3>Efficient Movie Recommendation at Scale</h3>
+            <p>Bias-based and regularized matrix-factorization recommenders on MovieLens 32M with learned user/item latent factors; RMSE analysis across regularization and latent dimensions, accelerated with Numba.</p>
+            <div class="links"><a class="tag" href="https://github.com/MSunusi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">Computer Vision</div>
+            <h3>Real-Time Pipeline Leak Detection</h3>
+            <p>A YOLO-based system for real-time leak detection on pipelines, paired with generative AI for automated incident response.</p>
+            <div class="links"><a class="tag" href="https://github.com/MSunusi/pipeline-leak-detection" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">MLOps</div>
+            <h3>End-to-End Computer Vision MLOps Pipeline</h3>
+            <p>A production-ready object-detection pipeline covering data validation, training, experiment tracking, orchestration and deployment.</p>
+            <div class="links"><a class="tag" href="https://github.com/MSunusi/end-to-end-computer-vision-mlops" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">Open Dataset</div>
+            <h3>Sesame Plant Segmentation Dataset</h3>
+            <p>An annotated, YOLO-formatted segmentation dataset for agricultural computer vision in Nigerian field conditions.</p>
+            <div class="links"><a class="tag" href="https://www.kaggle.com/datasets/ismailismailtijjani/sesame-plant-detection-dataset" target="_blank" rel="noopener"><i class="fa-brands fa-kaggle"></i> Kaggle</a></div>
+          </div>
+          <div class="card">
+            <div class="kicker">Open Dataset</div>
+            <h3>Nigerian Naira Currency Dataset</h3>
+            <p>A curated image dataset of Nigerian Naira banknotes for currency classification research.</p>
+            <div class="links"><a class="tag" href="https://www.kaggle.com/datasets/ismailismailtijjani/naira-nigerian-currency-dataset" target="_blank" rel="noopener"><i class="fa-brands fa-kaggle"></i> Kaggle</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AWARDS ================= -->
+    <section id="awards">
+      <div class="wrap">
+        <div class="sec-head"><h2>Honors &amp; Awards</h2></div>
+        <ul class="awards">
+          <li><i class="fa-solid fa-graduation-cap"></i><div><b>Google DeepMind Scholarship</b> — full M.Sc. fellowship, AIMS South Africa</div><span class="yr">2026</span></li>
+          <li><i class="fa-solid fa-lightbulb"></i><div><b>National Prototype Grant Awardee</b> — Project Innovation to Market (I2M)</div><span class="yr">2026</span></li>
+          <li><i class="fa-solid fa-star"></i><div><b>Shortlisted Candidate</b> — ELLIS Ph.D. Program (Central Evaluation Round)</div><span class="yr">2025/26</span></li>
+          <li><i class="fa-solid fa-trophy"></i><div><b>Best Research Poster Award</b> — Data Science Nigeria AI Bootcamp</div><span class="yr">2025</span></li>
+          <li><i class="fa-solid fa-medal"></i><div><b>Top 5 Finisher</b> — Deep Learning Indaba Agricultural AI Challenge</div><span class="yr">2025</span></li>
+          <li><i class="fa-solid fa-award"></i><div><b>Second Position Nationally</b> — Valerie Agberagba Young Engineers AI Challenge</div><span class="yr">2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head"><h2>Skills &amp; Certifications</h2></div>
+        <div class="skills">
+          <div class="card">
+            <h3><i class="fa-solid fa-code"></i>Frameworks &amp; Tools</h3>
+            <div class="chips">
+              <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Hugging Face Transformers</span>
+              <span class="chip">OpenCV</span><span class="chip">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
+              <span class="chip">MLflow</span><span class="chip">Docker</span><span class="chip">Git</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3><i class="fa-solid fa-eye"></i>Research Areas</h3>
+            <div class="chips">
+              <span class="chip">Image Segmentation</span><span class="chip">Object Detection</span><span class="chip">Video Understanding</span>
+              <span class="chip">Multimodal Transformers</span><span class="chip">Vision-Language Alignment</span><span class="chip">Spatial-Temporal Modelling</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3><i class="fa-solid fa-certificate"></i>Certifications</h3>
+            <ul class="certs">
+              <li>Mathematics for Machine Learning — Imperial College London</li>
+              <li>Deep Learning Specialization — DeepLearning.AI</li>
+              <li>Machine Learning Specialization — Stanford / DeepLearning.AI</li>
+              <li>Probability — University of Zurich</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="sec-head" style="justify-content:center"><h2>Get in Touch</h2></div>
+        <p>I am open to research collaborations, Ph.D. opportunities and conversations about multimodal learning, video understanding and AI for low-resource settings.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:sunusimuhammada@gmail.com"><i class="fa-solid fa-envelope"></i>sunusimuhammada@gmail.com</a>
+          <a class="btn" href="https://linkedin.com/in/sunusi-ibrahim-muhammad-19a654236" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+          <a class="btn" href="https://github.com/MSunusi" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2025 Sunusi Ibrahim Muhammad · AI & Computer Vision Researcher</p>
+    © <span id="yr">2026</span> Sunusi Ibrahim Muhammad · Computer Vision &amp; Multimodal ML Researcher
   </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    // Close mobile menu after choosing a link
+    document.querySelectorAll('#nl a').forEach(a => a.addEventListener('click', () => document.getElementById('nl').classList.remove('open')));
+    // Highlight the current section in the nav
+    const links = [...document.querySelectorAll('#nl a')];
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(s => obs.observe(s));
+  </script>
 </body>
 </html>
